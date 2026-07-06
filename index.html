@@ -608,7 +608,154 @@
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease;}
   .reveal.in{opacity:1;transform:translateY(0);}
 
-  /* ===== RESPONSIVE ===== */
+  /* ===== POLISH: sombras e elevação ===== */
+  .servico-card{
+    box-shadow:0 0 0 rgba(0,0,0,0);
+    transition:background .4s ease, transform .4s ease, box-shadow .4s ease;
+  }
+  .servico-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 40px -20px rgba(0,0,0,0.55);
+    z-index:1;
+  }
+  .dif-item{transition:transform .35s ease;}
+  .dif-item:hover{transform:translateY(-3px);}
+  .ticket-card{
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+
+  /* ===== DEPOIMENTOS ===== */
+  .depoimentos{background:var(--charcoal);}
+  .depo-note{
+    font-size:12.5px;
+    color:var(--gray);
+    margin-top:-40px;
+    margin-bottom:56px;
+    max-width:560px;
+  }
+  .depo-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .depo-card{
+    background:var(--black);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:32px 30px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    box-shadow:0 24px 48px -32px rgba(0,0,0,0.7);
+    transition:transform .35s ease, border-color .35s ease;
+  }
+  .depo-card:hover{transform:translateY(-4px);border-color:var(--gold-dim);}
+  .depo-stars{display:flex;gap:4px;}
+  .depo-stars svg{width:16px;height:16px;fill:var(--gold);stroke:none;}
+  .depo-quote{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:18px;
+    line-height:1.5;
+    color:var(--cream);
+  }
+  .depo-author{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:auto;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+  }
+  .depo-avatar{
+    width:38px;height:38px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold-dim));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:15px;
+    color:#1a1509;
+    flex-shrink:0;
+  }
+  .depo-author .name{font-size:13.5px;color:var(--cream);font-weight:700;}
+  .depo-author .role{font-size:12px;color:var(--cream-dim);}
+
+  /* ===== ESCRITÓRIO ===== */
+  .escritorio-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .escritorio-photo{
+    position:relative;
+    border-radius:4px;
+    overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.7);
+  }
+  .escritorio-photo img{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+    filter:saturate(0.92) contrast(1.04);
+  }
+  .escritorio-photo::after{
+    content:"";
+    position:absolute;inset:0;
+    border:1px solid var(--line);
+    pointer-events:none;
+  }
+  .escritorio-photo::before{
+    content:"";
+    position:absolute;
+    top:16px;left:16px;right:-16px;bottom:-16px;
+    border:1px solid var(--gold-dim);
+    z-index:-1;
+  }
+  .escritorio-body ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:14px;}
+  .escritorio-body li{
+    display:flex;align-items:flex-start;gap:12px;
+    color:var(--cream-dim);font-size:14.5px;
+  }
+  .escritorio-body li svg{width:16px;height:16px;stroke:var(--gold);flex-shrink:0;margin-top:3px;}
+
+  /* ===== LOCALIZAÇÃO / MAPA ===== */
+  .localizacao{background:var(--charcoal);}
+  .local-grid{
+    display:grid;
+    grid-template-columns:1fr 1.3fr;
+    gap:0;
+    border:1px solid var(--line);
+    overflow:hidden;
+    border-radius:4px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .local-info{
+    background:var(--black);
+    padding:44px 40px;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    justify-content:center;
+  }
+  .local-info h3{font-size:24px;color:var(--cream);font-weight:500;}
+  .local-row{display:flex;gap:14px;align-items:flex-start;}
+  .local-row svg{width:18px;height:18px;stroke:var(--gold);flex-shrink:0;margin-top:2px;}
+  .local-row .label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:3px;}
+  .local-row .value{font-size:14.5px;color:var(--cream-dim);}
+  .local-map{
+    min-height:360px;
+    background:var(--charcoal-2);
+    position:relative;
+  }
+  .local-map iframe{
+    width:100%;height:100%;
+    min-height:360px;
+    border:0;
+    filter:grayscale(0.3) contrast(1.05) invert(0.92) hue-rotate(180deg);
+  }
+
+
   @media(max-width:980px){
     .nav-links{display:none;}
     .burger{display:flex;}
@@ -622,6 +769,12 @@
     .invest-grid{grid-template-columns:1fr;gap:40px;}
     .publico{grid-template-columns:1fr;}
     .footer-grid{grid-template-columns:1fr;gap:32px;}
+    .depo-grid{grid-template-columns:1fr;}
+    .escritorio-grid{grid-template-columns:1fr;gap:36px;}
+    .escritorio-photo{order:-1;}
+    .local-grid{grid-template-columns:1fr;}
+    .local-map{min-height:280px;}
+    .local-map iframe{min-height:280px;}
   }
   @media(max-width:560px){
     .wrap{padding:0 20px;}
@@ -857,6 +1010,116 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-5 3 3 8-8"/><path d="M15 8h5v5"/></svg>
         <h3>Resultados</h3>
         <p>Soluções estratégicas que geram resultados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="depoimentos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Depoimentos</div>
+      <h2>O que dizem os clientes que já resolveram com o Grupo Vero.</h2>
+    </div>
+
+    <div class="depo-grid reveal">
+      <div class="depo-card">
+        <div class="depo-stars" aria-label="5 de 5 estrelas">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+        </div>
+        <p class="depo-quote">"Super recomendo! Me ajudaram a negociar uma dívida bancária que já estava em fase de execução extrajudicial. Conseguiram uma redução ótima e parcelas justas. Resolveram o que parecia impossível com muita agilidade."</p>
+        <div class="depo-author">
+          <div class="depo-avatar">M</div>
+          <div><div class="name">Micaelle Miranda Martins</div><div class="role">Negociação de dívida bancária</div></div>
+        </div>
+      </div>
+
+      <div class="depo-card">
+        <div class="depo-stars" aria-label="5 de 5 estrelas">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+        </div>
+        <p class="depo-quote">"Sensacionais! Eu estava desesperado com um processo de busca e apreensão do meu veículo, achando que ia perder o carro de vez. A equipe agiu com muita rapidez, intermediou a negociação com o banco e conseguiu um acordo incrível. Resolveram meu problema e devolveram minha paz de espírito."</p>
+        <div class="depo-author">
+          <div class="depo-avatar">B</div>
+          <div><div class="name">Bernardo Figueira Diniz</div><div class="role">Busca e apreensão de veículo</div></div>
+        </div>
+      </div>
+
+      <div class="depo-card">
+        <div class="depo-stars" aria-label="5 de 5 estrelas">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+        </div>
+        <p class="depo-quote">"Podem confiar de olhos fechados! Estava prestes a perder meu apartamento em um leilão por conta de dívidas de condomínio. Eles intermediaram tudo com muita rapidez e conseguiram um acordo excelente para eu quitar o débito de forma justa. Resolveram um problemão que parecia não ter saída!"</p>
+        <div class="depo-author">
+          <div class="depo-avatar">M</div>
+          <div><div class="name">Maria do Socorro Miranda</div><div class="role">Dívida de condomínio</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="escritorio">
+  <div class="wrap escritorio-grid">
+    <div class="escritorio-photo reveal">
+      <img src="assets/escritorio-grupo-vero.jpg" alt="Sala de reuniões do escritório Grupo Vero, com mesa redonda e ambiente climatizado">
+    </div>
+    <div class="escritorio-body reveal">
+      <div class="eyebrow">Nosso escritório</div>
+      <h2 style="font-size:30px;margin:16px 0 8px;color:var(--cream);">Um ambiente pensado para receber você com a seriedade que o seu caso merece.</h2>
+      <p style="color:var(--cream-dim);font-size:15px;">Atendimento presencial em sala privativa, para que você discuta seu caso com total tranquilidade e confidencialidade.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke-width="2"/></svg>Sala de reuniões privativa e climatizada</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke-width="2"/></svg>Atendimento presencial ou remoto, como for melhor pra você</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke-width="2"/></svg>Confidencialidade em cada detalhe da conversa</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="localizacao">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Onde estamos</div>
+      <h2>Fácil de chegar, fácil de conversar.</h2>
+    </div>
+    <div class="local-grid reveal">
+      <div class="local-info">
+        <h3>Grupo Vero</h3>
+        <div class="local-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><div class="label">Endereço</div><div class="value">Av. Passos, 122 — Centro<br>Rio de Janeiro — RJ, 20051-040</div></div>
+        </div>
+        <div class="local-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
+          <div><div class="label">Telefone / WhatsApp</div><div class="value">(21) 97454-7977</div></div>
+        </div>
+        <div class="local-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <div><div class="label">Atendimento</div><div class="value">Segunda a sexta, horário comercial</div></div>
+        </div>
+        <a class="btn btn-gold" style="align-self:flex-start;margin-top:8px;" href="https://www.google.com/maps/search/?api=1&query=Av.+Passos%2C+122+-+Centro%2C+Rio+de+Janeiro+-+RJ%2C+20051-040" target="_blank" rel="noopener">Traçar rota</a>
+      </div>
+      <div class="local-map">
+        <iframe
+          src="https://www.google.com/maps?q=Av.+Passos,+122+-+Centro,+Rio+de+Janeiro+-+RJ,+20051-040&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa de localização do Grupo Vero"
+          aria-hidden="false">
+        </iframe>
       </div>
     </div>
   </div>
